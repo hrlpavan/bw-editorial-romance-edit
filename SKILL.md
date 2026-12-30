@@ -13,6 +13,22 @@ End-to-end workflow to turn a continuous emotional movie dialogue hook + fresh B
 - Python 3.11+ with `librosa` and `numpy`
 - macOS `Helvetica Neue` (system font)
 
+## The 3-Edit Daily Set (Mandatory Structure)
+
+Every daily batch produces **3 distinct 20-second `4:3` B&W edits**, each using a **different movie's B-roll** (never repeat clips or reuse movies across edits):
+
+1. **Edit 1 (`6:30 PM` — Full Emotional Song + Blended B-Roll):**
+   - **Audio:** Full 20s of a deep, meaningful emotional song (no dialogue hook).
+   - **Visuals:** Seamless, slow-paced unique B-roll from Movie A blended to the emotional arc of the music (clean monochrome cinema, zero lyric captions).
+
+2. **Edit 2 (`9:30 PM` — Dialogue Hook ➔ Emotional Breakdown):**
+   - **Audio:** Continuous, complete spoken dialogue hook (`Phase 1`) with `sidechaincompress`-ducked emotional BGM from `0.00s`, swelling seamlessly into the aching breakdown (`Phase 2`).
+   - **Visuals & Captions:** Dialogue roll first with **dialogue-only** `Helvetica Neue` per-word fade captions (`\alpha&HFF&\t(...)`), then drops into unique B-roll from Movie B (zero song captions).
+
+3. **Edit 3 (`11:45 PM` — Painful Relatable Quote + B-Roll + Emotional Song):**
+   - **Audio:** Deeply emotional late-night song (20s, no dialogue).
+   - **Visuals & Captions:** Unique B-roll from Movie C + **one painful, ultra-relatable quote** (`Helvetica Neue`, clean understated placement) designed for late-night saves and DM shares.
+
 ## Core Creative Rules
 
 1. **Continuous BGM + Proper `sidechaincompress` Audio Ducking**

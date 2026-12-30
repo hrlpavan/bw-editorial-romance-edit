@@ -9,6 +9,11 @@ Reusable Antigravity skill for creating **20-second full-bleed 4:3 (`1440×1080 
 - Editable DaVinci Resolve FCP7 XML (`xmeml version="4"`)
 - Automated 3-slot "lovers online" scheduling (`6:30 PM`, `9:30 PM`, `11:45 PM`) via Safari + `osascript` + disk cleanup
 
+## The 3-Edit Daily Set
+1. **6:30 PM — Full Emotional Song + Blended B-Roll** (Movie A, pure music & seamless B&W cinema)
+2. **9:30 PM — Dialogue Hook ➔ Emotional Breakdown** (Dialogue hook + `sidechaincompress` BGM + dialogue-only captions + Movie B)
+3. **11:45 PM — Painful Relatable Quote + B-Roll + Emotional Song** (Movie C + one painful relatable quote for late-night saves/shares)
+
 ## Quick Usage
 ```bash
 # 1. Render 4:3 B&W edit (continuous sidechain-ducked BGM + dialogue-only captions)
