@@ -32,4 +32,7 @@ python3 scripts/ig_fast_post.py --video output/edit1.mp4 --caption "..." --hour 
 python3 scripts/ig_fast_post.py --video output/edit2.mp4 --caption "..." --hour 9 --minute 30 --ampm 1
 # Slot 3: 11:45 PM (Late-Night Emotional Peak)
 python3 scripts/ig_fast_post.py --video output/edit3.mp4 --caption "..." --hour 11 --minute 45 --ampm 1
+
+# 4. Clean up temporary raw/refs/output media from disk once confirmed uploaded
+rm -rf raw refs output
 ```

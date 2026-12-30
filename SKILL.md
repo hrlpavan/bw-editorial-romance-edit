@@ -52,3 +52,6 @@ End-to-end workflow to turn raw movie/trailer clips and a viral emotional track 
      3. **11:45 PM (`--hour 11 --minute 45 --ampm 1`)** — Late-night emotional "3 AM thoughts" peak (highest saves & shares).
    - For immediate first-post publishing, omit `--hour`/`--minute`/`--ampm`; schedule the remaining two edits into the next peak slots (or next day with `--day <DD>`).
    - Caption formula: **1 scroll-stop emotional hook + 1 reply-driving question + 4–5 niche hashtags** (e.g. `#backtofriends #emotionaledit #cinema #relatable #monochrome`), zero em-dashes (`—`).
+
+7. **Auto-Cleanup Mac Disk After Confirmed Upload**
+   - Once all 3 Reels are confirmed shared/scheduled on Instagram, immediately delete temporary `raw/`, `refs/`, and `output/` media files (`rm -rf raw refs output`) so large MP4/WAV assets never pile up on disk.
