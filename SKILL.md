@@ -1,11 +1,11 @@
 ---
 name: bw-editorial-romance-edit
-description: Create viral 20-second full-bleed 4:3 (1440x1080 @ 60fps) black-and-white emotional romance edits with beat-locked cuts, 50ms RMS vocal-synced per-word fade-in/out Helvetica Neue editorial captions, and an editable DaVinci Resolve FCP7 XML timeline. Use when asked for an emotional/romantic 4:3 B&W Instagram Reel or TikTok edit with understated alternating left/right lyric captions.
+description: Create viral 20-second full-bleed 4:3 (1440x1080 @ 60fps) black-and-white emotional romance edits with a continuous dialogue hook, sidechain-ducked BGM swell, dialogue-only Helvetica Neue captions, and an editable DaVinci Resolve FCP7 XML timeline. Use when asked for an emotional/romantic 4:3 B&W Instagram Reel or TikTok edit.
 ---
 
 # B&W Editorial Romance Edit (`4:3`)
 
-End-to-end workflow to turn raw movie/trailer clips and a viral emotional track into a **full-bleed `4:3` (`1440×1080 @ 60fps`) monochrome cinema edit** with **per-word fade-in/out `Helvetica Neue` editorial captions** and a **DaVinci Resolve FCP7 `.xml`** timeline.
+End-to-end workflow to turn a continuous emotional movie dialogue hook + fresh B-roll from a **different** romance movie + a trending BGM track into a **full-bleed `4:3` (`1440×1080 @ 60fps`) monochrome cinema edit** and a **DaVinci Resolve FCP7 `.xml`** timeline.
 
 ## Prerequisites
 - `ffmpeg` & `ffprobe`
@@ -13,45 +13,30 @@ End-to-end workflow to turn raw movie/trailer clips and a viral emotional track 
 - Python 3.11+ with `librosa` and `numpy`
 - macOS `Helvetica Neue` (system font)
 
-## Workflow
+## Core Creative Rules
 
-1. **Scout Footage & Strip Baked Letterbox Bars (`cropdetect`)**
-   - Probe active non-black pixels first so `4:3` has **zero black bars**:
-     ```bash
-     ffmpeg -ss 60 -t 5 -i raw.mp4 -vf cropdetect=24:16:0 -f null - 2>&1 | grep "crop=" | tail -n 5
-     ```
-   - Compute centered `4:3` crop from the active height `H_act` (`W_crop = even(round(H_act * 4 / 3))`) and scale to `1440×1080`.
-   - Generate a `5×6` contact sheet (`fps=0.25,scale=320:-1,tile=5x6`) and inspect frames with `read_file` to pick clean, emotional shots with **zero title cards, logos, or black fades**.
+1. **Continuous BGM + Proper `sidechaincompress` Audio Ducking**
+   - The BGM/song plays **naturally from `0.00s`** (never starting abruptly after the dialogue).
+   - Use `ffmpeg` `sidechaincompress` (`threshold=0.02:ratio=6:attack=40:release=350`) so the BGM ducks smoothly underneath the spoken dialogue hook and swells seamlessly to full volume right as the dialogue ends and the montage drops.
+   - Keep the dialogue hook **continuous and complete** (never cut mid-sentence or mid-word).
 
-2. **Fetch Music & Measure Exact Beat + Vocal-Entrance Timestamps**
-   - Download the song as 48kHz stereo WAV via `yt-dlp` + `ffmpeg`.
-   - Run `scripts/detect_vocal_onsets.py` on the 20s song slice to extract:
-     - **4/4 beat grid** (`librosa.beat.beat_track`) so every video cut lands on exact `2-beat` / `4-beat` multiples.
-     - **50ms RMS energy spikes** around every vocal phrase entrance so **no caption ever appears early** before the singer's voice enters.
+2. **Dialogue Captions ONLY (No Song Captions)**
+   - Caption **only** the spoken dialogue in the hook phase so viewers lock in immediately.
+   - **Zero song lyric captions** during the montage phase—let the monochrome visuals and music carry the emotion cleanly.
+   - Style: `Helvetica Neue`, `44px`, regular weight (`\b0`), tight tracking (`Spacing = -1.6`), pure white (`#FFFFFF`), zero box/outline, soft drop shadow (`Shadow = 1.0`), alternating left (`\an4`, `x=14.5%`) / right (`\an6`, `x=85.5%`) along `y=540`, per-word `160ms` alpha fade-in, never duplicated.
 
-3. **Editorial Captions (`Helvetica Neue`, Alternating Left/Right, Per-Word Fade)**
-   - **Font & Look:** `Helvetica Neue`, `44px`, regular weight (`\b0`), tight tracking (`Spacing = -1.6`), pure white (`#FFFFFF`), zero box, zero outline, soft drop shadow (`Shadow = 1.0`).
-   - **Placement:** Alternating 1–2 line stacked blocks along the vertical midline (`y = 540`):
-     - Left-aligned (`\an4`, `x = 14.5%` = `209px`)
-     - Right-aligned (`\an6`, `x = 85.5%` = `1231px`)
-   - **Never Duplicate:** Only **one** caption block may appear on screen at any given timestamp.
-   - **Per-Word Fade-In / Phrase Fade-Out:** Each word starts transparent (`\alpha&HFF&`) and fades in smoothly over `160ms` (`\t(ms0,ms1,\alpha&H00&)`) at its exact vocal onset without shifting layout; the completed block fades out smoothly (`\fad(0,220)`).
+3. **Fresh Movie B-Roll Every Edit (Never Repeat Clips or Movies)**
+   - Every montage shot inside an edit must be unique.
+   - **Never reuse a movie across edits**: once a film's B-roll is used for an edit, retire it and pick a **new movie** for the next edit.
+   - Always run `ffmpeg cropdetect` to strip baked-in letterbox bars and scale full-bleed `1440×1080` (`4:3`) with zero black space.
 
-4. **Render Monochrome `4:3` MP4 + DaVinci Resolve XML**
-   - Apply full black-and-white cinema grade (`hue=s=0,eq=contrast=1.12:brightness=-0.01`, subtle vignette, `0.7x–0.85x` slow-mo velocity).
-   - Run `scripts/build_editorial_4x3.py` to output `viral_romantic_edit_20s.mp4` (`1440×1080 @ 60fps`, H.264 + AAC 256k) and `resolve_editable.xml` (`xmeml version="4"`).
-
-5. **Mandatory Verification**
-   - Inspect the rendered MP4 with `read_file` (`VideoOptions` `frames` + `audio`) around key vocal entrances to confirm zero black bars, zero duplicate captions, and 100% vocal-to-caption sync.
-
-6. **3-Video Viral Upload & Schedule Flow (Lovers Peak Hours via Safari + `osascript`)**
-   - Produce **3 distinct 20s 4:3 B&W romance edits** per batch and upload/schedule them using `scripts/ig_fast_post.py` (chunked Base64 + `DataTransfer` + React Fiber `onFileChange` + `ClipboardEvent("paste")`, always preserving **`Original`** `4:3` crop, zero em-dashes in captions).
-   - **Target the 3 Peak "Lovers Online" Windows (Local Time):**
-     1. **6:30 PM (`--hour 6 --minute 30 --ampm 1`)** — Evening wind-down & post-work scroll.
+4. **3-Video Viral Upload & Schedule Flow (Lovers Peak Hours via Safari + `osascript`)**
+   - Use `scripts/ig_fast_post.py` (chunked Base64 + `DataTransfer` + React Fiber `onFileChange` + `ClipboardEvent("paste")`, always preserving **`Original`** `4:3` crop, zero em-dashes in captions).
+   - Target the 3 Peak "Lovers Online" Windows (Local Time):
+     1. **6:30 PM (`--hour 6 --minute 30 --ampm 1`)** — Evening wind-down scroll.
      2. **9:30 PM (`--hour 9 --minute 30 --ampm 1`)** — Night couple / DM-sharing peak.
-     3. **11:45 PM (`--hour 11 --minute 45 --ampm 1`)** — Late-night emotional "3 AM thoughts" peak (highest saves & shares).
-   - For immediate first-post publishing, omit `--hour`/`--minute`/`--ampm`; schedule the remaining two edits into the next peak slots (or next day with `--day <DD>`).
-   - Caption formula: **1 scroll-stop emotional hook + 1 reply-driving question + 4–5 niche hashtags** (e.g. `#backtofriends #emotionaledit #cinema #relatable #monochrome`), zero em-dashes (`—`).
+     3. **11:45 PM (`--hour 11 --minute 45 --ampm 1`)** — Late-night emotional "3 AM thoughts" peak.
 
-7. **Auto-Cleanup Mac Disk After Confirmed Upload**
-   - Once all 3 Reels are confirmed shared/scheduled on Instagram, immediately delete temporary `raw/`, `refs/`, and `output/` media files (`rm -rf raw refs output`) so large MP4/WAV assets never pile up on disk.
+5. **Mandatory Verification & Auto-Cleanup**
+   - Inspect the rendered MP4 with `read_file` (`VideoOptions` `frames` + `audio`) before posting to verify full dialogue completion, smooth `sidechaincompress` ducking, zero black bars, and zero song captions.
+   - Once confirmed shared/scheduled on Instagram, delete temporary `raw/`, `refs/`, and `output/` media files (`rm -rf raw refs output`) so large assets never pile up on disk.
