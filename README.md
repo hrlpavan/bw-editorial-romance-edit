@@ -25,4 +25,11 @@ python3 scripts/build_editorial_4x3.py \
   --shots-json shots.json \
   --captions-json captions.json \
   --out-dir ./output
+# 3. Publish immediately or schedule 3 Reels at peak "lovers online" viral times
+# Slot 1: 6:30 PM (Evening Wind-Down)
+python3 scripts/ig_fast_post.py --video output/edit1.mp4 --caption "..." --hour 6 --minute 30 --ampm 1
+# Slot 2: 9:30 PM (Night DM-Sharing Peak)
+python3 scripts/ig_fast_post.py --video output/edit2.mp4 --caption "..." --hour 9 --minute 30 --ampm 1
+# Slot 3: 11:45 PM (Late-Night Emotional Peak)
+python3 scripts/ig_fast_post.py --video output/edit3.mp4 --caption "..." --hour 11 --minute 45 --ampm 1
 ```

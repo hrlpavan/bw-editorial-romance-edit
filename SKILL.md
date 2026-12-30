@@ -43,3 +43,12 @@ End-to-end workflow to turn raw movie/trailer clips and a viral emotional track 
 
 5. **Mandatory Verification**
    - Inspect the rendered MP4 with `read_file` (`VideoOptions` `frames` + `audio`) around key vocal entrances to confirm zero black bars, zero duplicate captions, and 100% vocal-to-caption sync.
+
+6. **3-Video Viral Upload & Schedule Flow (Lovers Peak Hours via Safari + `osascript`)**
+   - Produce **3 distinct 20s 4:3 B&W romance edits** per batch and upload/schedule them using `scripts/ig_fast_post.py` (chunked Base64 + `DataTransfer` + React Fiber `onFileChange` + `ClipboardEvent("paste")`, always preserving **`Original`** `4:3` crop, zero em-dashes in captions).
+   - **Target the 3 Peak "Lovers Online" Windows (Local Time):**
+     1. **6:30 PM (`--hour 6 --minute 30 --ampm 1`)** — Evening wind-down & post-work scroll.
+     2. **9:30 PM (`--hour 9 --minute 30 --ampm 1`)** — Night couple / DM-sharing peak.
+     3. **11:45 PM (`--hour 11 --minute 45 --ampm 1`)** — Late-night emotional "3 AM thoughts" peak (highest saves & shares).
+   - For immediate first-post publishing, omit `--hour`/`--minute`/`--ampm`; schedule the remaining two edits into the next peak slots (or next day with `--day <DD>`).
+   - Caption formula: **1 scroll-stop emotional hook + 1 reply-driving question + 4–5 niche hashtags** (e.g. `#backtofriends #emotionaledit #cinema #relatable #monochrome`), zero em-dashes (`—`).
