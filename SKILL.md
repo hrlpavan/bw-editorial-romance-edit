@@ -27,7 +27,7 @@ Every daily batch produces **3 distinct 20-second `4:3` B&W edits**, each using 
 
 3. **Edit 3 (`11:45 PM` — Painful Relatable Quote + B-Roll + Emotional Song):**
    - **Audio:** Deeply emotional late-night song (20s, no dialogue).
-   - **Visuals & Captions:** Unique B-roll from Movie C + **one painful, ultra-relatable quote** (`Helvetica Neue`, clean understated placement) designed for late-night saves and DM shares.
+   - **Visuals & Captions:** Unique B-roll from Movie C + **one painful, ultra-relatable quote** (`Helvetica Neue`, static whole text from `0.00s` with no word-by-word fade, then a smooth `800ms` fade-out at the end) designed for late-night saves and DM shares.
 
 ## Core Creative Rules
 
