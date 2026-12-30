@@ -41,10 +41,14 @@ Every daily batch produces **3 distinct 20-second `4:3` B&W edits**, each using 
    - **Zero song lyric captions** during the montage phase—let the monochrome visuals and music carry the emotion cleanly.
    - Style: `Helvetica Neue`, `44px`, regular weight (`\b0`), tight tracking (`Spacing = -1.6`), pure white (`#FFFFFF`), zero box/outline, soft drop shadow (`Shadow = 1.0`), alternating left (`\an4`, `x=14.5%`) / right (`\an6`, `x=85.5%`) along `y=540`, per-word `160ms` alpha fade-in, never duplicated.
 
-3. **Fresh Movie B-Roll Every Edit (Never Repeat Clips or Movies)**
+3. **Fresh Celebrity Movie B-Roll Every Edit (Never Repeat Clips or Movies)**
+   - Use **famous, recognizable celebrity actors & actresses** (e.g. *Aashiqui 2*, *YJHD*, *Sanam Teri Kasam*, *Rockstar*, *The Notebook*, *La La Land*, *Titanic*) for maximum scroll-stop retention.
    - Every montage shot inside an edit must be unique.
    - **Never reuse a movie across edits**: once a film's B-roll is used for an edit, retire it and pick a **new movie** for the next edit.
    - Always run `ffmpeg cropdetect` to strip baked-in letterbox bars and scale full-bleed `1440×1080` (`4:3`) with zero black space.
+
+4. **VALCOSOCIETY Watermark**
+   - Always burn the subtle, clean **`VALCOSOCIETY`** watermark (all caps, `Helvetica Neue`, `20px`, `Spacing = 4.0`, semi-transparent white `&H58FFFFFF&`, centered lower-third at `pos(720,940)` in `1440×1080`) on every edit.
 
 4. **3-Video Viral Upload & Schedule Flow (Lovers Peak Hours via Safari + `osascript`)**
    - Use `scripts/ig_fast_post.py` (chunked Base64 + `DataTransfer` + React Fiber `onFileChange` + `ClipboardEvent("paste")`, always preserving **`Original`** `4:3` crop, zero em-dashes in captions).

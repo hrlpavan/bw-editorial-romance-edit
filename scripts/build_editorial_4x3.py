@@ -29,7 +29,7 @@ def fmt_ass(t):
     return f"{h:d}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-def build_ass(caption_cues, width, height, out_ass):
+def build_ass(caption_cues, width, height, out_ass, watermark="VALCOSOCIETY"):
     """Build dialogue-only ASS captions (no song lyric captions)."""
     cy = height // 2
     x_left = int(round(width * 0.145))
@@ -65,6 +65,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f.write(
                 f"Dialogue: {idx},{fmt_ass(st)},{fmt_ass(en)},Editorial,,0,0,0,,"
                 f"{{\\fnHelvetica Neue\\fs44\\b0\\c&H00FFFFFF&\\an{an}\\pos({cx},{cy})\\fad(0,200)}}{body}\n"
+            )
+        if watermark:
+            f.write(
+                f"Dialogue: 99,0:00:00.00,0:01:00.00,Editorial,,0,0,0,,"
+                f"{{\\fnHelvetica Neue\\fs20\\b0\\fsp4.0\\c&H58FFFFFF&\\an5\\pos({width // 2},{int(round(height * 0.87))})}}{watermark}\n"
             )
 
 
@@ -179,6 +184,7 @@ def main():
     ap.add_argument("--width", type=int, default=1440)
     ap.add_argument("--height", type=int, default=1080)
     ap.add_argument("--fps", type=int, default=60)
+    ap.add_argument("--watermark", default="VALCOSOCIETY", help="Optional subtle lower-center watermark")
     ap.add_argument("--out-dir", default="./output")
     args = ap.parse_args()
 
@@ -193,7 +199,7 @@ def main():
 
     total_dur = args.dlg_dur + sum(s["duration"] for s in shots)
     ass_path = os.path.join(out_dir, "captions.ass")
-    build_ass(captions, args.width, args.height, ass_path)
+    build_ass(captions, args.width, args.height, ass_path, watermark=args.watermark)
 
     dlg_mp4, dlg_wav = render_dialogue(
         args.dlg_src, args.dlg_start, args.dlg_dur, args.dlg_crop,
