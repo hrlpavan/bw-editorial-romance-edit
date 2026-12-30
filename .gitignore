@@ -1,0 +1,9 @@
+raw/
+output/
+refs/
+__pycache__/
+*.mp4
+*.wav
+*.ass
+*.jpg
+.DS_Store
